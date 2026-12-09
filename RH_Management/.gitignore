@@ -13,3 +13,6 @@ custome_commands.txt
 *.pyc
 __pycache__/
 local_settings.py
+# Python generated files
+__pycache__/
+*.py[cod]
