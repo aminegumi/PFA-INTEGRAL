@@ -38,7 +38,6 @@ const LoginPage: React.FC = () => {
     setSuccess('');
 
     try {
-      console.log('Request payload:', { email, password });
       const response = await api.post('/api/login/', { email, password });
       // Store the token in localStorage
       localStorage.setItem('token', response.data.token);
