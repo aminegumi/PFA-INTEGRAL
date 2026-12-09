@@ -38,4 +38,5 @@ urlpatterns = [
     path('api/',include((router.urls, 'Employees'), namespace='Employees')),
     path('api/register/', RegisterView.as_view(), name='register'),
     path('api/login/', CustomAuthToken.as_view(), name='login'),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('api/logout/', LogoutView.as_view(), name='logout'),
+]  # No public employee media route.

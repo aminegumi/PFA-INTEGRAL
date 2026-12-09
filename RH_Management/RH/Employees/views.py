@@ -6,6 +6,9 @@ from .models import *
 from .serializers import *
 from django.http import JsonResponse
 from django.db.models import Count
+from django.db import transaction
+from django.core.exceptions import ValidationError as ModelValidationError
+from rest_framework.exceptions import ValidationError
 
 # Create your views here.
 
@@ -31,11 +34,6 @@ class DepartementViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
     
-    def perform_update(self, serializer):
-        instance = serializer.save()
-        if instance.responsable and instance.responsable.job_categorie.label != "Department Chief":
-            raise ValidationError("Only employees with the job category 'Department Chief' can be assigned as department heads.")
-        instance.save()
 
     @action(detail=False, methods=['get'])
     def list_department_employees(self, request):
@@ -56,15 +54,19 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
 
-    def perform_create(self, serializer):  # sourcery skip: class-extract-method
-        instance = serializer.save()
-        instance.clean()
-        instance.save()
+    @transaction.atomic
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except ModelValidationError as exc:
+            raise ValidationError(exc.messages)
 
+    @transaction.atomic
     def perform_update(self, serializer):
-        instance = serializer.save()
-        instance.clean()
-        instance.save()
+        try:
+            serializer.save()
+        except ModelValidationError as exc:
+            raise ValidationError(exc.messages)
     # @action(detail=True, methods=['get'])
     # def detailed_list(self, request):
     #     employees = Employee.objects.prefetch_related('experiences', 'diplomes').order_by('id', 'experiences__id', 'diplomes__id')

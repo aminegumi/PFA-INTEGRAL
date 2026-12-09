@@ -59,10 +59,10 @@ class Employee(models.Model):
                 raise ValidationError("There can only be one CEO.")
 
         # Ensure only Department Chiefs can be responsible for departments
-        if self.departement and self.job_categorie.label != "Department Chief":
-            raise ValidationError("Only employees with the job category 'Department Chief' can be assigned as department heads.")
+        if self.salary < 0 or self.nbr_of_children < 0:
+            raise ValidationError("Salary and number of children must be nonnegative.")
 
-        if self.emp_responsable == self:
+        if self.pk is not None and self.emp_responsable_id == self.pk:
             raise ValidationError("Parent cannot be the same as the current object.")
     
     def save(self, *args, **kwargs):

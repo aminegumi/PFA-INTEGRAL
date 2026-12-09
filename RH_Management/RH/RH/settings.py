@@ -22,12 +22,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-wz))e1ip08$-s_7*^22&f^psy%p3!czq20byjnvpskqh2+-a)&'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'local-hr-demo-only-not-for-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver']
 
 
 # Application definition
@@ -51,7 +51,8 @@ INSTALLED_APPS = [
 
 
 REST_FRAMEWORK = {
-	'DEFAULT_AUTHENTICATION_CLASSES': [
+	'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAdminUser'],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
     	'rest_framework.authentication.TokenAuthentication',
 	],
 }
@@ -62,13 +63,12 @@ AUTH_USER_MODEL = 'user.User'
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.common.CommonMiddleware',
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -77,9 +77,8 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 
-CORS_ALLOWED_ORIGINS = True
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173", #front-end URL
+    "http://localhost:5173", "http://127.0.0.1:5173",
 ]
 
 ROOT_URLCONF = 'RH.urls'

@@ -21,10 +21,8 @@ departmentsApi.interceptors.request.use((config) => {
 export const fetchDepartments =  async (): Promise<Department[]> => {
   try {
     const response = await departmentsApi.get<Department[]>('/');
-    console.log('Dept Api response: ', response.data);
     return response.data;
   } catch (error) {
-    console.error('Error fetching departments:', error);
     throw error;
   }
 };
@@ -32,10 +30,8 @@ export const fetchDepartments =  async (): Promise<Department[]> => {
 export const fetchDepartmentsWithEmps = async (): Promise<Department[]> => {
   try {
     const response = await departmentsApi.get<Department[]>('/list_department_employees/');
-    console.log('Dept Api response all: ', response.data);
     return response.data;
   } catch (error) {
-    console.error('Error fetching departments with employees:', error);
     throw error;
   }
 };

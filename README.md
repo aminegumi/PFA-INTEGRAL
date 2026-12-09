@@ -1,15 +1,18 @@
 # HR Management Platform
 
-Full-stack human resources management project with Django REST Framework and a React/TypeScript frontend.
+Educational Django REST Framework and React/TypeScript application. Use fictional records only. The API requires active staff accounts for all HR resources. Registration never grants staff access; use the local Django administrator to provision trusted demo accounts. Logout revokes the API token.
 
-## Components
-- RH_Management/RH/: employee, recruitment and user modules, Django models and API views.
-- React-Web/my-hr-management-app/: React, TypeScript, Vite, UI components and Axios.
+## Local setup
 
-## Development
-Use the backend [requirements file](RH_Management/RH/requirements.txt) and frontend [package manifest](React-Web/my-hr-management-app/package.json). Configure the database and VITE_API_BASE_URL for a local development instance. The Vite frontend exposes client-side configuration, so never put secrets in VITE variables.
+```bash
+cd RH_Management/RH
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py test
+python manage.py runserver 127.0.0.1:8000
+```
 
-Suggested starting commands, subject to clean-environment verification: install backend dependencies in a virtual environment, run Django migrations and manage.py runserver; install frontend dependencies and run npm run dev from the frontend directory.
+In a second terminal, from React-Web/my-hr-management-app, run npm ci and npm run dev. The API runs on port 8000, frontend on 5173. Set DJANGO_SECRET_KEY privately for non-demo use.
 
-## Next steps
-Validate a clean setup, document API endpoints and user roles, exclude generated Python files, review dependency vulnerabilities, and use synthetic demo data only.
+CI checks migrations and API tests covering staff access, registration, token revocation, basic employee/department creation and validation. Frontend CI builds the Vite bundle, not a full TypeScript check or browser test. Historical UI and image workflows remain unverified; public media serving is disabled. SQLite is the local demo database. Production security, fine-grained HR roles and legacy frontend dependency review remain outside this limited demo.
